@@ -1,0 +1,80 @@
+nav {
+    background: #11161a;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: #22c55e;
+    margin:0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #22c55e;
+}
+.container {
+    width:80%;
+    margin:auto;
+    text-align: center;
+    margin-top:30px;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    border-radius: 5px;
+    border:none;
+}
+button{
+    padding:10px 15px;
+    background:#22c55e;
+    border:none;
+    color:white;
+    border-radius: 5px;
+    cursor:pointer;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background : #0f172a;
+    color:white;
+    margin:0;
+    padding:0;
+}
+h1{
+    color:#22c55e;
+}
+form input{
+    padding: 10px;
+    margin :5px;
+}
+button{
+    padding: 10px;
+    background:#22c55e;
+    color:white;
+    cursor:pointer;
+}
+.card{
+    background:#1e293b;
+    padding:15px;
+    margin:10px;
+    border-radius:10px;
+}
+button:hover{
+    background :#16a34a;
+}
+a{
+    color:#22c55e;
+    text-decoration:none;
+    margin: 5px;
+}
+.action-btn{
+    margin-left:10px;
+    color:red;
+    text-decoration:none;
+}
+.edit-btn{
+    color:#38bdf8;
+}

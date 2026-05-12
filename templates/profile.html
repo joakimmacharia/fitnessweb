@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/profile">Profile</a>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="container">
+
+    <h1>{{ username }}'s Profile 🧍</h1>
+
+    <div class="card">
+        <h3>📊 Stats</h3>
+        <p>Total Workouts: {{ total_workouts }}</p>
+        <p>Total Reps: {{ total_reps }}</p>
+        <p>Goal: {{ goal }}</p>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Progress</h3>
+        <p>{{ total_reps }} / {{ goal }}</p>
+
+        {% if total_reps >= goal and goal > 0 %}
+            <p style="color: lime;">Goal Achieved 🎉</p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

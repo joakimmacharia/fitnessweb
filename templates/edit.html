@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Workout</title>
+  </head>
+  <body>
+    <h2>Edit Workout</h2>
+
+    <form method="POST">
+      <input
+        type="text"
+        name="exercise"
+        value="{{ workout[0] }}"
+        required
+      /><br /><br />
+      <input
+        type="number"
+        name="reps"
+        value="{{ workout[1] }}"
+        required
+      /><br /><br />
+      <button type="submit">Update</button>
+    </form>
+
+    <br />
+    <a href="/dashboard">Back</a>
+  </body>
+</html>

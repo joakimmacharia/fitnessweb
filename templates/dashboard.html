@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard</title>
+
+    <!-- CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/logout">Logout</a>
+      <a href="/profile">Profile</a>
+    </nav>
+
+    <div class="container">
+      <h1>Welcome, {{ username }} 💪</h1>
+
+      <!-- STATS -->
+      <div class="card">
+        <h3>📊 SET YOUR GOAL</h3>
+        <form action="/set_goal" method="POST">
+          <input
+            type="text"
+            name="goal"
+            placeholder="Enter your goal"
+            required
+          />
+          <button type="submit">Set Goal</button>
+        </form>
+        <br />
+        <p>Goal:{{ goal}}</p>
+        <p>Progress: {{ total_reps }} / {{ goal }}</p>
+
+        <p>Total Workouts: {{ total_workouts }}</p>
+        <p>Total Reps: {{ total_reps }}</p>
+      </div>
+
+      <!-- CHART -->
+      <div class="card">
+        <canvas id="myChart"></canvas>
+      </div>
+
+      <!-- ADD WORKOUT -->
+      <h2>Add Workout</h2>
+      <form action="/add_workout" method="POST">
+        <input type="text" name="exercise" placeholder="Exercise" required />
+        <input type="number" name="reps" placeholder="Reps" required />
+        <button type="submit">Add</button>
+      </form>
+
+      <!-- WORKOUT LIST -->
+      <h2>Your Workouts</h2>
+
+      {% for workout in workouts %}
+      <div class="card">
+        <strong>{{ workout[1] }}</strong><br />
+        {{ workout[2] }} reps
+
+        <br /><br />
+
+        <a href="/edit/{{ workout[0] }}" class="edit-btn">✏️ Edit</a>
+        <a href="/delete/{{ workout[0] }}" class="action-btn">❌ Delete</a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <script>
+      const labels = [
+          {% for workout in workouts %}
+         "{{ workout[1] }}"{% if not loop.last %},{% endif %}
+          {% endfor %}
+      ];
+
+      const reps = [
+          {% for workout in workouts %}
+          {{ workout[2] }}{% if not loop.last %},{% endif %}
+          {% endfor %}
+      ];
+
+      const data = {
+          labels: labels,
+          datasets: [{
+              label: 'Reps',
+              data: reps,
+              backgroundColor: '#22c55e'
+          }]
+      };
+
+      const config = {
+          type: 'bar',
+          data: data
+      };
+
+      new Chart(document.getElementById('myChart'), config);
+    </script>
+  </body>
+</html>
